@@ -1,0 +1,45 @@
+{
+  "name": "harnesseye",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local, read-only companion for DeepSeek Harness sessions and plugins",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanzhongyuan/harnessEye.git"
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node cli/start.mjs",
+    "observer:patch": "node scripts/observer-patch.mjs",
+    "demo": "node cli/start.mjs --demo",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:ui": "node tests/browser.ts",
+    "test:sdk": "node tests/dsh-integration.ts",
+    "test:web": "node tests/dsh-web.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:ui"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-session": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-format-catalog": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-persistence": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-persistence-jsonl": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-store": "0.4.0-rc.2",
+    "lucide-vue-next": "0.562.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.2",
+    "@types/node": "24.19.5",
+    "@vitejs/plugin-vue": "6.1.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue-tsc": "3.4.5"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "harnesseye-observer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Optional Cordis listener for the local harnessEye companion",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

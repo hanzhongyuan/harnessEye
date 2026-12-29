@@ -1,0 +1,2136 @@
+{
+  "version": "0.4.0-rc.2",
+  "baseCount": 109,
+  "entries": [
+    {
+      "id": "tool-plugin-manager",
+      "module": "@deepseek-ai/dsh-plugin-manager/tools"
+    },
+    {
+      "id": "plugin-manager",
+      "module": "@deepseek-ai/dsh-plugin-manager",
+      "path": "packages/boot/plugin-manager",
+      "inject": [
+        "loader",
+        "profileContext",
+        "tools",
+        "pluginManager",
+        "sandboxPolicy"
+      ]
+    },
+    {
+      "id": "timer",
+      "module": "@deepseek-ai/cordis-plugin-timer"
+    },
+    {
+      "id": "hmr",
+      "module": "@deepseek-ai/dsh-hmr",
+      "path": "packages/boot/hmr"
+    },
+    {
+      "id": "llm",
+      "module": "@deepseek-ai/dsh-llm",
+      "path": "packages/llm/llm"
+    },
+    {
+      "id": "deepseek-llm-api-extensions",
+      "module": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+      "path": "packages/llm/deepseek-llm-api-extensions"
+    },
+    {
+      "id": "session",
+      "module": "@deepseek-ai/dsh-session-store",
+      "path": "packages/core/session-store"
+    },
+    {
+      "id": "session-log-deepseek",
+      "module": "@deepseek-ai/dsh-session-log-deepseek",
+      "path": "packages/session/session-log-deepseek",
+      "inject": [
+        "deepseekLlmApiExtensions",
+        "sessions"
+      ]
+    },
+    {
+      "id": "typert",
+      "module": "@deepseek-ai/dsh-typert-registry",
+      "path": "packages/typert/registry"
+    },
+    {
+      "id": "typert-loader",
+      "module": "@deepseek-ai/dsh-typert-loader",
+      "path": "packages/typert/loader",
+      "inject": [
+        "typert",
+        "loader"
+      ]
+    },
+    {
+      "id": "typert-gateway",
+      "module": "@deepseek-ai/dsh-api-gateway",
+      "path": "packages/api/gateway",
+      "inject": [
+        "typert",
+        "remoteAccess"
+      ]
+    },
+    {
+      "id": "remote-access",
+      "module": "@deepseek-ai/dsh-api-remote-access",
+      "path": "packages/api/remote-access"
+    },
+    {
+      "id": "session-title",
+      "module": "@deepseek-ai/dsh-session-title",
+      "path": "packages/session/session-title",
+      "inject": [
+        "sessions",
+        "sessionProjections",
+        "agents"
+      ]
+    },
+    {
+      "id": "auxiliary-model",
+      "module": "@deepseek-ai/dsh-auxiliary-model",
+      "path": "packages/llm/auxiliary-model",
+      "inject": [
+        "llm"
+      ]
+    },
+    {
+      "id": "auxiliary-model-session-title",
+      "module": "@deepseek-ai/dsh-auxiliary-model/slot"
+    },
+    {
+      "id": "auxiliary-model-timeline-report",
+      "module": "@deepseek-ai/dsh-auxiliary-model/slot"
+    },
+    {
+      "id": "auxiliary-model-translation",
+      "module": "@deepseek-ai/dsh-auxiliary-model/slot"
+    },
+    {
+      "id": "auxiliary-model-auto-review",
+      "module": "@deepseek-ai/dsh-auxiliary-model/slot"
+    },
+    {
+      "id": "session-title-llm",
+      "module": "@deepseek-ai/dsh-session-title-first-prompt-llm",
+      "path": "packages/session/session-title-first-prompt-llm",
+      "inject": [
+        "sessionTitle",
+        "llm",
+        "sessions"
+      ]
+    },
+    {
+      "id": "user-questions",
+      "module": "@deepseek-ai/dsh-user-questions",
+      "path": "packages/interaction/user-questions"
+    },
+    {
+      "id": "agent",
+      "module": "@deepseek-ai/dsh-agent",
+      "path": "packages/core/agent"
+    },
+    {
+      "id": "plugin-package-inventory-deepseek",
+      "module": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
+      "path": "packages/llm/plugin-package-inventory-deepseek",
+      "inject": [
+        "agents",
+        "deepseekLlmApiExtensions",
+        "loader"
+      ]
+    },
+    {
+      "id": "agent-default-model",
+      "module": "@deepseek-ai/dsh-agent-default-model",
+      "path": "packages/core/agent-default-model"
+    },
+    {
+      "id": "jobs",
+      "module": "@deepseek-ai/dsh-jobs-local",
+      "path": "packages/jobs/jobs-local"
+    },
+    {
+      "id": "llm-retry",
+      "module": "@deepseek-ai/dsh-llm-retry",
+      "path": "packages/llm/llm-retry",
+      "inject": [
+        "agents",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "config-editor",
+      "module": "@deepseek-ai/dsh-config-editor",
+      "path": "packages/boot/config-editor"
+    },
+    {
+      "id": "settings",
+      "module": "@deepseek-ai/dsh-settings",
+      "path": "packages/settings/settings"
+    },
+    {
+      "id": "authorization",
+      "module": "@deepseek-ai/dsh-authorization",
+      "path": "packages/credentials/authorization"
+    },
+    {
+      "id": "deepseek-account",
+      "module": "@deepseek-ai/dsh-deepseek-account",
+      "path": "packages/account/deepseek-account",
+      "inject": [
+        "credentials",
+        "authorization"
+      ]
+    },
+    {
+      "id": "deepseek-auth",
+      "module": "@deepseek-ai/dsh-deepseek-auth",
+      "path": "packages/account/deepseek-auth"
+    },
+    {
+      "id": "credentials",
+      "module": "@deepseek-ai/dsh-credentials-local",
+      "path": "packages/credentials/credentials-local"
+    },
+    {
+      "id": "llm-pi-ai",
+      "module": "@deepseek-ai/dsh-llm-pi-ai",
+      "path": "packages/llm/llm-pi-ai",
+      "inject": [
+        "llm"
+      ]
+    },
+    {
+      "id": "session-persistence-jsonl",
+      "module": "@deepseek-ai/dsh-session-persistence-jsonl",
+      "path": "packages/session/session-persistence-jsonl"
+    },
+    {
+      "id": "session-data-persisted",
+      "module": "@deepseek-ai/dsh-session-data-persisted",
+      "path": "packages/session/session-data-persisted"
+    },
+    {
+      "id": "attachment-local",
+      "module": "@deepseek-ai/dsh-attachment-local",
+      "path": "packages/attachment/attachment-local"
+    },
+    {
+      "id": "session-query-sqlite",
+      "module": "@deepseek-ai/dsh-session-query-sqlite",
+      "path": "packages/session-query/session-query-sqlite",
+      "inject": [
+        "sessions",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "session-search-sqlite",
+      "module": "@deepseek-ai/dsh-session-search-sqlite",
+      "path": "packages/session-search/session-search-sqlite"
+    },
+    {
+      "id": "working-directory",
+      "module": "@deepseek-ai/dsh-working-directory",
+      "path": "packages/session/working-directory",
+      "inject": [
+        "fs",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "working-directory-context",
+      "module": "@deepseek-ai/dsh-working-directory-context",
+      "path": "packages/context/working-directory-context",
+      "inject": [
+        "systemPrompt",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "session-projection",
+      "module": "@deepseek-ai/dsh-session-projection",
+      "path": "packages/session/session-projection"
+    },
+    {
+      "id": "agent-preset-registry",
+      "module": "@deepseek-ai/dsh-agent-preset-registry",
+      "path": "packages/preset/agent-preset-registry",
+      "inject": [
+        "loader",
+        "sessionProjections",
+        "agents"
+      ]
+    },
+    {
+      "id": "storage",
+      "module": "@deepseek-ai/dsh-storage",
+      "path": "packages/storage/storage"
+    },
+    {
+      "id": "storage-json",
+      "module": "@deepseek-ai/dsh-storage-json",
+      "path": "packages/storage/storage-json",
+      "inject": [
+        "storage"
+      ]
+    },
+    {
+      "id": "storage-domain",
+      "module": "@deepseek-ai/dsh-storage-domain",
+      "path": "packages/storage/storage-domain",
+      "inject": [
+        "storage"
+      ]
+    },
+    {
+      "id": "session-projection-cache",
+      "module": "@deepseek-ai/dsh-session-projection-cache",
+      "path": "packages/session/session-projection-cache",
+      "inject": [
+        "storageDomain",
+        "sessionData",
+        "sessions"
+      ]
+    },
+    {
+      "id": "otel",
+      "module": "@deepseek-ai/dsh-otel",
+      "path": "packages/telemetry/otel"
+    },
+    {
+      "id": "session-telemetry-otel",
+      "module": "@deepseek-ai/dsh-session-telemetry-otel",
+      "path": "packages/session/session-telemetry-otel",
+      "inject": [
+        "sessions",
+        "otel"
+      ]
+    },
+    {
+      "id": "subprocess",
+      "module": "@deepseek-ai/dsh-subprocess-local",
+      "path": "packages/subprocess/subprocess-local"
+    },
+    {
+      "id": "cli-account",
+      "module": "@deepseek-ai/dsh-cli-account",
+      "path": "packages/connector/cli-account",
+      "inject": [
+        "subprocess",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "module": "@deepseek-ai/dsh-sandbox-local",
+      "path": "packages/sandbox/sandbox-local"
+    },
+    {
+      "id": "sandbox-policy",
+      "module": "@deepseek-ai/dsh-sandbox-policy",
+      "path": "packages/sandbox/sandbox-policy",
+      "inject": [
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "session-environment",
+      "module": "@deepseek-ai/dsh-session-environment",
+      "path": "packages/session/session-environment"
+    },
+    {
+      "id": "bash-sandbox",
+      "module": "@deepseek-ai/dsh-bash-sandbox",
+      "path": "packages/shell/bash-sandbox",
+      "inject": [
+        "subprocess",
+        "sandbox",
+        "sandboxPolicy"
+      ]
+    },
+    {
+      "id": "pwsh-sandbox",
+      "module": "@deepseek-ai/dsh-pwsh-sandbox",
+      "path": "packages/shell/pwsh-sandbox",
+      "inject": [
+        "subprocess",
+        "sandbox",
+        "sandboxPolicy"
+      ]
+    },
+    {
+      "id": "approval",
+      "module": "@deepseek-ai/dsh-user-approval",
+      "path": "packages/interaction/user-approval",
+      "inject": [
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "permission",
+      "module": "@deepseek-ai/dsh-permission-presets",
+      "path": "packages/interaction/permission-presets",
+      "inject": [
+        "shell",
+        "approval",
+        "sessions",
+        "agents",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "shell-env",
+      "module": "@deepseek-ai/dsh-shell-env",
+      "path": "packages/shell/shell-env"
+    },
+    {
+      "id": "tool-bash",
+      "module": "@deepseek-ai/dsh-tool-bash",
+      "path": "packages/shell/tool-bash",
+      "inject": [
+        "tools",
+        "shell",
+        "systemPrompt",
+        "shellEnv",
+        "workingDirectory",
+        "jobs"
+      ]
+    },
+    {
+      "id": "tool-pwsh",
+      "module": "@deepseek-ai/dsh-tool-pwsh",
+      "path": "packages/shell/tool-pwsh",
+      "inject": [
+        "tools",
+        "shell",
+        "systemPrompt",
+        "shellEnv",
+        "workingDirectory",
+        "jobs"
+      ]
+    },
+    {
+      "id": "tool-jobs",
+      "module": "@deepseek-ai/dsh-tool-jobs",
+      "path": "packages/jobs/tool-jobs",
+      "inject": [
+        "tools",
+        "jobs",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "fs-observation-policy",
+      "module": "@deepseek-ai/dsh-fs-observation-policy",
+      "path": "packages/fs/fs-observation-policy"
+    },
+    {
+      "id": "tool-fs",
+      "module": "@deepseek-ai/dsh-tool-fs",
+      "path": "packages/fs/tool-fs",
+      "inject": [
+        "tools",
+        "fs",
+        "systemPrompt",
+        "workingDirectory",
+        "attachments",
+        "llm"
+      ]
+    },
+    {
+      "id": "tool-fs-search",
+      "module": "@deepseek-ai/dsh-tool-fs-search",
+      "path": "packages/fs/tool-fs-search",
+      "inject": [
+        "tools",
+        "systemPrompt",
+        "subprocess",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "agent-instructions",
+      "module": "@deepseek-ai/dsh-agent-instructions",
+      "path": "packages/context/agent-instructions",
+      "inject": [
+        "agents",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "skill",
+      "module": "@deepseek-ai/dsh-skill",
+      "path": "packages/skill/skill"
+    },
+    {
+      "id": "skill-filesystem",
+      "module": "@deepseek-ai/dsh-skill-filesystem",
+      "path": "packages/skill/skill-filesystem",
+      "inject": [
+        "skills"
+      ]
+    },
+    {
+      "id": "tool-skill",
+      "module": "@deepseek-ai/dsh-tool-skill",
+      "path": "packages/skill/tool-skill",
+      "inject": [
+        "agents",
+        "tools",
+        "skills",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "upstream-skills",
+      "module": "@deepseek-ai/dsh-upstream-skills",
+      "path": "packages/connector/upstream-skills",
+      "inject": [
+        "skills"
+      ]
+    },
+    {
+      "id": "commands",
+      "module": "@deepseek-ai/dsh-commands",
+      "path": "packages/interaction/commands"
+    },
+    {
+      "id": "command-feedback",
+      "module": "@deepseek-ai/dsh-command-feedback",
+      "path": "packages/feedback/command-feedback"
+    },
+    {
+      "id": "goal",
+      "module": "@deepseek-ai/dsh-goal",
+      "path": "packages/goal/goal",
+      "inject": [
+        "agents",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "goal-round-driver",
+      "module": "@deepseek-ai/dsh-goal-round-driver",
+      "path": "packages/goal/goal-round-driver"
+    },
+    {
+      "id": "command-goal",
+      "module": "@deepseek-ai/dsh-command-goal",
+      "path": "packages/goal/command-goal"
+    },
+    {
+      "id": "plan-mode",
+      "module": "@deepseek-ai/dsh-plan-mode",
+      "path": "packages/plan/plan-mode",
+      "inject": [
+        "tools",
+        "systemPrompt",
+        "sessionProjections",
+        "agents",
+        "userQuestions"
+      ]
+    },
+    {
+      "id": "token-meter",
+      "module": "@deepseek-ai/dsh-token-meter",
+      "path": "packages/llm/token-meter",
+      "inject": [
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "compaction-basic",
+      "module": "@deepseek-ai/dsh-compaction-basic",
+      "path": "packages/compaction/compaction-basic",
+      "inject": [
+        "llm",
+        "tokenMeter",
+        "sessions",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "command-compact",
+      "module": "@deepseek-ai/dsh-command-compact",
+      "path": "packages/compaction/command-compact"
+    },
+    {
+      "id": "subagent",
+      "module": "@deepseek-ai/dsh-subagent",
+      "path": "packages/subagent/subagent",
+      "inject": [
+        "workingDirectory",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "agent-team",
+      "module": "@deepseek-ai/dsh-agent-team",
+      "path": "packages/team/agent-team",
+      "inject": [
+        "agents",
+        "sessions",
+        "sessionPersistence",
+        "sessionProjections",
+        "subagents"
+      ]
+    },
+    {
+      "id": "tool-agent-team",
+      "module": "@deepseek-ai/dsh-tool-agent-team",
+      "path": "packages/team/tool-agent-team",
+      "inject": [
+        "agentTeams",
+        "subagents",
+        "tools",
+        "systemPrompt",
+        "agents"
+      ]
+    },
+    {
+      "id": "subagent-spawn-in-process",
+      "module": "@deepseek-ai/dsh-subagent-spawn-in-process",
+      "path": "packages/subagent/subagent-spawn-in-process",
+      "inject": [
+        "subagents"
+      ]
+    },
+    {
+      "id": "subagent-fork-in-process",
+      "module": "@deepseek-ai/dsh-subagent-fork-in-process",
+      "path": "packages/subagent/subagent-fork-in-process",
+      "inject": [
+        "subagents"
+      ]
+    },
+    {
+      "id": "tool-subagent-control",
+      "module": "@deepseek-ai/dsh-tool-subagent-control",
+      "path": "packages/subagent/tool-subagent-control",
+      "inject": [
+        "tools",
+        "subagents",
+        "agents",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "tool-subagent",
+      "module": "@deepseek-ai/dsh-tool-subagent",
+      "path": "packages/subagent/tool-subagent",
+      "inject": [
+        "tools",
+        "subagents",
+        "systemPrompt",
+        "sessionProjections",
+        "llm"
+      ]
+    },
+    {
+      "id": "tool-subagent-fork",
+      "module": "@deepseek-ai/dsh-tool-subagent",
+      "path": "packages/subagent/tool-subagent",
+      "inject": [
+        "tools",
+        "subagents",
+        "systemPrompt",
+        "sessionProjections",
+        "llm"
+      ]
+    },
+    {
+      "id": "ptc-runtime",
+      "module": "@deepseek-ai/dsh-ptc-runtime-node",
+      "path": "packages/ptc-runtime/ptc-runtime-node",
+      "inject": [
+        "fs",
+        "subprocess",
+        "sandbox",
+        "sandboxPolicy"
+      ]
+    },
+    {
+      "id": "timeout-policy",
+      "module": "@deepseek-ai/dsh-tool-call-timeout-policy",
+      "path": "packages/guard/timeout-policy"
+    },
+    {
+      "id": "spill-local",
+      "module": "@deepseek-ai/dsh-spill-local",
+      "path": "packages/spill/spill-local"
+    },
+    {
+      "id": "spill-policy",
+      "module": "@deepseek-ai/dsh-spill-policy",
+      "path": "packages/spill/spill-policy",
+      "inject": [
+        "tools"
+      ]
+    },
+    {
+      "id": "session-checkpoint-policy",
+      "module": "@deepseek-ai/dsh-session-checkpoint-policy",
+      "path": "packages/session/session-checkpoint-policy"
+    },
+    {
+      "id": "tool-result-pruner",
+      "module": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+      "path": "packages/compaction/compaction-tool-result-pruner",
+      "inject": [
+        "tokenMeter"
+      ]
+    },
+    {
+      "id": "image-offload",
+      "module": "@deepseek-ai/dsh-compaction-image-offload",
+      "path": "packages/compaction/compaction-image-offload"
+    },
+    {
+      "id": "tool-todo",
+      "module": "@deepseek-ai/dsh-tool-todo",
+      "path": "packages/todo/tool-todo",
+      "inject": [
+        "tools",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "tool-goal",
+      "module": "@deepseek-ai/dsh-tool-goal",
+      "path": "packages/goal/tool-goal",
+      "inject": [
+        "agents",
+        "goals",
+        "tools",
+        "systemPrompt",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "repeat-tool-reminder",
+      "module": "@deepseek-ai/dsh-repeat-tool-reminder",
+      "path": "packages/guard/repeat-tool-reminder"
+    },
+    {
+      "id": "web",
+      "module": "@deepseek-ai/dsh-web",
+      "path": "packages/web/web"
+    },
+    {
+      "id": "web-search-deepseek",
+      "module": "@deepseek-ai/dsh-web-search-deepseek",
+      "path": "packages/web/web-search-deepseek",
+      "inject": [
+        "web",
+        "deepseekAuth"
+      ]
+    },
+    {
+      "id": "web-deepseek-api",
+      "module": "@deepseek-ai/dsh-web-deepseek-api",
+      "path": "packages/web/web-deepseek-api",
+      "inject": [
+        "web",
+        "deepseekAuth"
+      ]
+    },
+    {
+      "id": "web-fetch-http",
+      "module": "@deepseek-ai/dsh-web-fetch-http",
+      "path": "packages/web/web-fetch-http",
+      "inject": [
+        "web"
+      ]
+    },
+    {
+      "id": "tool-web",
+      "module": "@deepseek-ai/dsh-tool-web",
+      "path": "packages/web/tool-web",
+      "inject": [
+        "tools",
+        "web",
+        "systemPrompt",
+        "agents"
+      ]
+    },
+    {
+      "id": "mcp-resources",
+      "module": "@deepseek-ai/dsh-mcp-resources",
+      "path": "packages/mcp/mcp-resources",
+      "inject": [
+        "tools",
+        "mcpResources"
+      ]
+    },
+    {
+      "id": "tools",
+      "module": "@deepseek-ai/dsh-tools",
+      "path": "packages/core/tools"
+    },
+    {
+      "id": "tool-registry-native",
+      "module": "@deepseek-ai/dsh-tool-registry-native",
+      "path": "packages/core/tool-registry-native",
+      "inject": [
+        "tools"
+      ]
+    },
+    {
+      "id": "tool-registry-ptc",
+      "module": "@deepseek-ai/dsh-tool-registry-ptc",
+      "path": "packages/core/tool-registry-ptc",
+      "inject": [
+        "tools",
+        "systemPrompt",
+        "ptcRuntime",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "system-prompt",
+      "module": "@deepseek-ai/dsh-system-prompt",
+      "path": "packages/core/system-prompt",
+      "inject": [
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "agent-loop",
+      "module": "@deepseek-ai/dsh-agent-loop",
+      "path": "packages/core/agent-loop",
+      "inject": [
+        "agents",
+        "sessions",
+        "llm",
+        "tools",
+        "systemPrompt",
+        "sessionProjections",
+        "sessionData"
+      ]
+    },
+    {
+      "id": "fs-sandbox",
+      "module": "@deepseek-ai/dsh-fs-sandbox",
+      "path": "packages/fs/fs-sandbox",
+      "inject": [
+        "sandboxPolicy"
+      ]
+    },
+    {
+      "id": "llm-deepseek",
+      "module": "@deepseek-ai/dsh-llm-deepseek-api-key",
+      "path": "packages/llm/llm-deepseek-api-key",
+      "inject": [
+        "llm",
+        "deepseekAuth"
+      ]
+    },
+    {
+      "id": "llm-deepseek-account",
+      "module": "@deepseek-ai/dsh-llm-deepseek-account",
+      "path": "packages/llm/llm-deepseek-account",
+      "inject": [
+        "llm",
+        "deepseekAuth"
+      ]
+    },
+    {
+      "id": "im",
+      "module": "@deepseek-ai/dsh-im",
+      "path": "packages/experimental/im",
+      "inject": [
+        "satori",
+        "agents",
+        "sessions",
+        "sessionPersistence",
+        "storageDomain",
+        "attachments",
+        "tools",
+        "im",
+        "systemPrompt",
+        "fs",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "tool-session-control",
+      "module": "@deepseek-ai/dsh-tool-session-control",
+      "path": "packages/session/tool-session-control",
+      "inject": [
+        "tools",
+        "sessionController",
+        "workspaceRegistry"
+      ]
+    },
+    {
+      "id": "plugin-market",
+      "module": "@deepseek-ai/dsh-plugin-market",
+      "path": "packages/boot/plugin-market",
+      "inject": [
+        "pluginManager",
+        "tools",
+        "pluginMarket"
+      ]
+    },
+    {
+      "id": "experimental-browser-use-stagehand-native",
+      "module": "@deepseek-ai/dsh-experimental-browser-use-stagehand-native",
+      "path": "packages/experimental/browser-use-stagehand-native",
+      "inject": [
+        "browserUse",
+        "agents",
+        "tools",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "tool-ask-user",
+      "module": "@deepseek-ai/dsh-tool-ask-user",
+      "path": "packages/interaction/tool-ask-user",
+      "inject": [
+        "tools",
+        "userQuestions"
+      ]
+    },
+    {
+      "id": "tool-document",
+      "module": "@deepseek-ai/dsh-tool-document",
+      "path": "packages/document/tool-document",
+      "inject": [
+        "tools",
+        "fs",
+        "workingDirectory",
+        "agents",
+        "officeKit",
+        "attachments",
+        "llm"
+      ]
+    },
+    {
+      "id": "tool-present",
+      "module": "@deepseek-ai/dsh-tool-present",
+      "path": "packages/deliverables/tool-present",
+      "inject": [
+        "tools",
+        "fs",
+        "agents",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "tool-cordis",
+      "module": "@deepseek-ai/dsh-tool-cordis",
+      "path": "packages/extensions/tool-cordis",
+      "inject": [
+        "tools",
+        "cordisInspect"
+      ]
+    },
+    {
+      "id": "tool-bash-persistent",
+      "module": "@deepseek-ai/dsh-tool-bash-persistent",
+      "path": "packages/shell/tool-bash-persistent",
+      "inject": [
+        "tools",
+        "terminals",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "tool-pwsh-persistent",
+      "module": "@deepseek-ai/dsh-tool-pwsh-persistent",
+      "path": "packages/shell/tool-pwsh-persistent",
+      "inject": [
+        "tools",
+        "terminals",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "tool-str-replace-editor",
+      "module": "@deepseek-ai/dsh-tool-str-replace-editor",
+      "path": "packages/fs/tool-str-replace-editor",
+      "inject": [
+        "tools",
+        "fs"
+      ]
+    },
+    {
+      "id": "exec-host-policy",
+      "module": "@deepseek-ai/dsh-exec-host-policy",
+      "path": "packages/experimental/exec-host-policy",
+      "inject": [
+        "tools",
+        "execHosts",
+        "sessionProjections",
+        "systemPrompt",
+        "workingDirectory",
+        "fs"
+      ]
+    },
+    {
+      "id": "tool-terminal",
+      "module": "@deepseek-ai/dsh-tool-terminal",
+      "path": "packages/experimental/tool-terminal",
+      "inject": [
+        "terminals",
+        "tools",
+        "systemPrompt",
+        "workingDirectory",
+        "jobs"
+      ]
+    },
+    {
+      "id": "terminal-panel",
+      "module": "@deepseek-ai/dsh-terminal-panel",
+      "path": "packages/experimental/terminal-panel",
+      "inject": [
+        "terminals",
+        "terminalController",
+        "sandboxPolicy",
+        "tools",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "tool-schedule",
+      "module": "@deepseek-ai/dsh-tool-schedule",
+      "path": "packages/schedule/tool-schedule",
+      "inject": [
+        "tools",
+        "schedule",
+        "systemPrompt"
+      ]
+    },
+    {
+      "id": "tool-lsp",
+      "module": "@deepseek-ai/dsh-tool-lsp",
+      "path": "packages/lsp/tool-lsp",
+      "inject": [
+        "tools",
+        "lsp",
+        "systemPrompt",
+        "workingDirectory"
+      ]
+    },
+    {
+      "id": "tool-session-list",
+      "module": "@deepseek-ai/dsh-tool-session-list",
+      "path": "packages/session-query/tool-session-list",
+      "inject": [
+        "tools",
+        "sessions",
+        "sessionQuery",
+        "workspaceRegistry",
+        "sessionProjections"
+      ]
+    },
+    {
+      "id": "tool-session-query",
+      "module": "@deepseek-ai/dsh-tool-session-query",
+      "path": "packages/experimental/tool-session-query",
+      "inject": [
+        "tools",
+        "systemPrompt",
+        "sessionQuery",
+        "agents",
+        "sessionSearch"
+      ]
+    },
+    {
+      "id": "experimental-tool-subagent-oar",
+      "module": "@deepseek-ai/dsh-experimental-tool-subagent-oar",
+      "path": "packages/experimental/tool-subagent-oar",
+      "inject": [
+        "tools",
+        "subagents"
+      ]
+    },
+    {
+      "id": "experimental-tool-worktree",
+      "module": "@deepseek-ai/dsh-experimental-tool-worktree",
+      "path": "packages/experimental/tool-worktree",
+      "inject": [
+        "tools",
+        "worktrees"
+      ]
+    },
+    {
+      "id": "tool-workspace-dependencies",
+      "module": "@deepseek-ai/dsh-tool-workspace-dependencies",
+      "path": "packages/skill/tool-workspace-dependencies",
+      "inject": [
+        "tools"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "ctx.im",
+      "declared": [
+        "im"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.hmr",
+      "declared": [
+        "hmr"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.pluginManager",
+      "declared": [
+        "tool-plugin-manager",
+        "plugin-manager"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-plugin-manager",
+        "plugin-manager"
+      ]
+    },
+    {
+      "name": "ctx.cliAccounts",
+      "declared": [
+        "cli-account"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.pluginMarket",
+      "declared": [
+        "plugin-market"
+      ],
+      "providers": [],
+      "uses": [
+        "plugin-market"
+      ]
+    },
+    {
+      "name": "ctx.execHostPolicy",
+      "declared": [
+        "exec-host-policy"
+      ],
+      "providers": [
+        "exec-host-policy"
+      ],
+      "uses": [
+        "tool-fs",
+        "tool-bash",
+        "tool-fs-search",
+        "agent-instructions",
+        "tool-skill",
+        "sandbox-policy",
+        "cli-account",
+        "working-directory-context",
+        "subagent"
+      ]
+    },
+    {
+      "name": "ctx.workingDirectory",
+      "declared": [
+        "working-directory"
+      ],
+      "providers": [
+        "working-directory"
+      ],
+      "uses": [
+        "tool-fs",
+        "tool-bash",
+        "tool-pwsh",
+        "subagent",
+        "sandbox-policy",
+        "tool-skill",
+        "agent-instructions",
+        "tool-lsp",
+        "working-directory-context",
+        "cli-account"
+      ]
+    },
+    {
+      "name": "ctx.mcpResources",
+      "declared": [
+        "mcp-resources"
+      ],
+      "providers": [],
+      "uses": [
+        "mcp-resources"
+      ]
+    },
+    {
+      "name": "ctx.browserUse",
+      "declared": [],
+      "providers": [
+        "experimental-browser-use-stagehand-native"
+      ],
+      "uses": [
+        "experimental-browser-use-stagehand-native"
+      ]
+    },
+    {
+      "name": "ctx.attachments",
+      "declared": [],
+      "providers": [
+        "attachment-local"
+      ],
+      "uses": [
+        "tool-fs",
+        "llm-pi-ai"
+      ]
+    },
+    {
+      "name": "ctx.llm",
+      "declared": [
+        "llm"
+      ],
+      "providers": [
+        "llm-pi-ai"
+      ],
+      "uses": [
+        "agent-loop",
+        "compaction-basic"
+      ]
+    },
+    {
+      "name": "ctx.sessionLogDeepSeek",
+      "declared": [
+        "session-log-deepseek"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.deepseekLlmApiExtensions",
+      "declared": [
+        "deepseek-llm-api-extensions"
+      ],
+      "providers": [
+        "session-log-deepseek",
+        "plugin-package-inventory-deepseek"
+      ],
+      "uses": []
+    },
+    {
+      "name": "ctx.piAiProviders",
+      "declared": [
+        "llm-pi-ai"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.tokenMeter",
+      "declared": [
+        "token-meter"
+      ],
+      "providers": [],
+      "uses": [
+        "compaction-basic"
+      ]
+    },
+    {
+      "name": "ctx.toolResultPruner",
+      "declared": [
+        "tool-result-pruner"
+      ],
+      "providers": [],
+      "uses": [
+        "compaction-basic"
+      ]
+    },
+    {
+      "name": "ctx.typert",
+      "declared": [
+        "typert"
+      ],
+      "providers": [],
+      "uses": [
+        "typert-loader",
+        "typert-gateway"
+      ]
+    },
+    {
+      "name": "ctx.typertGateway",
+      "declared": [
+        "typert-gateway"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.remoteAccess",
+      "declared": [
+        "remote-access"
+      ],
+      "providers": [],
+      "uses": [
+        "typert-gateway"
+      ]
+    },
+    {
+      "name": "ctx.sessionPersistence",
+      "declared": [],
+      "providers": [
+        "session-persistence-jsonl"
+      ],
+      "uses": [
+        "agent-loop",
+        "session-data-persisted",
+        "tool-bash",
+        "session-query-sqlite"
+      ]
+    },
+    {
+      "name": "ctx.sessionData",
+      "declared": [],
+      "providers": [
+        "session-data-persisted"
+      ],
+      "uses": [
+        "agent-loop",
+        "session-projection",
+        "session-projection-cache",
+        "session"
+      ]
+    },
+    {
+      "name": "ctx.configEditor",
+      "declared": [
+        "config-editor"
+      ],
+      "providers": [],
+      "uses": [
+        "settings",
+        "agent-default-model"
+      ]
+    },
+    {
+      "name": "ctx.settings",
+      "declared": [
+        "settings"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.subagentModelSelection",
+      "declared": [
+        "tool-subagent",
+        "tool-subagent-fork"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-subagent",
+        "tool-subagent-fork"
+      ]
+    },
+    {
+      "name": "ctx.credentials",
+      "declared": [],
+      "providers": [
+        "credentials"
+      ],
+      "uses": [
+        "deepseek-auth",
+        "llm-pi-ai"
+      ]
+    },
+    {
+      "name": "ctx.deepseekAccount",
+      "declared": [
+        "deepseek-account"
+      ],
+      "providers": [],
+      "uses": [
+        "deepseek-auth",
+        "llm-deepseek-account"
+      ]
+    },
+    {
+      "name": "ctx.deepseekAuth",
+      "declared": [
+        "deepseek-auth"
+      ],
+      "providers": [],
+      "uses": [
+        "llm-deepseek-account",
+        "llm-deepseek",
+        "web-deepseek-api",
+        "web-search-deepseek"
+      ]
+    },
+    {
+      "name": "ctx.authorization",
+      "declared": [
+        "authorization"
+      ],
+      "providers": [],
+      "uses": [
+        "llm-pi-ai"
+      ]
+    },
+    {
+      "name": "ctx.otel",
+      "declared": [
+        "otel"
+      ],
+      "providers": [],
+      "uses": [
+        "session-telemetry-otel"
+      ]
+    },
+    {
+      "name": "ctx.sessionTelemetry",
+      "declared": [],
+      "providers": [
+        "session-telemetry-otel"
+      ],
+      "uses": []
+    },
+    {
+      "name": "ctx.storage",
+      "declared": [
+        "storage"
+      ],
+      "providers": [
+        "storage-json"
+      ],
+      "uses": [
+        "storage-domain"
+      ]
+    },
+    {
+      "name": "ctx.storageDomain",
+      "declared": [
+        "storage-domain"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.sessionFeedback",
+      "declared": [
+        "command-feedback"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.sessionQuery",
+      "declared": [],
+      "providers": [
+        "session-query-sqlite"
+      ],
+      "uses": [
+        "tool-session-query"
+      ]
+    },
+    {
+      "name": "ctx.sessionSearch",
+      "declared": [],
+      "providers": [
+        "session-search-sqlite"
+      ],
+      "uses": [
+        "tool-session-query"
+      ]
+    },
+    {
+      "name": "ctx.sessionTitle",
+      "declared": [
+        "session-title"
+      ],
+      "providers": [
+        "session-title-llm"
+      ],
+      "uses": []
+    },
+    {
+      "name": "ctx.systemPrompt",
+      "declared": [
+        "system-prompt"
+      ],
+      "providers": [],
+      "uses": [
+        "agent-loop",
+        "tools",
+        "tool-fs",
+        "tool-terminal",
+        "tool-web"
+      ]
+    },
+    {
+      "name": "ctx.tools",
+      "declared": [
+        "tools"
+      ],
+      "providers": [],
+      "uses": [
+        "agent-loop",
+        "tool-ask-user",
+        "tool-bash",
+        "tool-cordis",
+        "tool-fs",
+        "tool-terminal",
+        "tool-skill",
+        "tool-subagent",
+        "tool-subagent-fork",
+        "tool-todo",
+        "tool-web"
+      ]
+    },
+    {
+      "name": "ctx.userQuestions",
+      "declared": [
+        "user-questions"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-ask-user"
+      ]
+    },
+    {
+      "name": "ctx.planMode",
+      "declared": [
+        "plan-mode"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.agentPresets",
+      "declared": [
+        "agent-preset-registry"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.commands",
+      "declared": [
+        "commands"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.sessionProjections",
+      "declared": [
+        "session-projection"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-todo",
+        "session-title"
+      ]
+    },
+    {
+      "name": "ctx.sessionProjectionCache",
+      "declared": [
+        "session-projection-cache"
+      ],
+      "providers": [],
+      "uses": [
+        "session-data-persisted"
+      ]
+    },
+    {
+      "name": "ctx.skills",
+      "declared": [
+        "skill"
+      ],
+      "providers": [
+        "skill-filesystem"
+      ],
+      "uses": [
+        "tool-skill"
+      ]
+    },
+    {
+      "name": "ctx.upstreamSkills",
+      "declared": [
+        "upstream-skills"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.agents",
+      "declared": [
+        "agent"
+      ],
+      "providers": [],
+      "uses": [
+        "agent-loop",
+        "subagent"
+      ]
+    },
+    {
+      "name": "ctx.agentDefaultModel",
+      "declared": [
+        "agent-default-model"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.auxiliaryModel",
+      "declared": [
+        "auxiliary-model",
+        "auxiliary-model-session-title",
+        "auxiliary-model-timeline-report",
+        "auxiliary-model-translation",
+        "auxiliary-model-auto-review"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.agentLoop",
+      "declared": [
+        "agent-loop"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.goals",
+      "declared": [
+        "goal"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.subprocess",
+      "declared": [],
+      "providers": [
+        "subprocess"
+      ],
+      "uses": [
+        "bash-sandbox"
+      ]
+    },
+    {
+      "name": "ctx.shell",
+      "declared": [],
+      "providers": [
+        "bash-sandbox"
+      ],
+      "uses": [
+        "tool-bash",
+        "tool-pwsh"
+      ]
+    },
+    {
+      "name": "ctx.shellEnv",
+      "declared": [
+        "shell-env"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-bash",
+        "tool-pwsh"
+      ]
+    },
+    {
+      "name": "ctx.terminals",
+      "declared": [],
+      "providers": [
+        "terminal-panel"
+      ],
+      "uses": [
+        "tool-terminal"
+      ]
+    },
+    {
+      "name": "ctx.sandbox",
+      "declared": [],
+      "providers": [
+        "sandbox"
+      ],
+      "uses": [
+        "bash-sandbox"
+      ]
+    },
+    {
+      "name": "ctx.sandboxPolicy",
+      "declared": [
+        "sandbox-policy"
+      ],
+      "providers": [],
+      "uses": [
+        "bash-sandbox",
+        "fs-sandbox",
+        "terminal-panel"
+      ]
+    },
+    {
+      "name": "ctx.approval",
+      "declared": [
+        "approval"
+      ],
+      "providers": [],
+      "uses": [
+        "tools",
+        "tool-bash"
+      ]
+    },
+    {
+      "name": "ctx.permissionPresets",
+      "declared": [
+        "permission"
+      ],
+      "providers": [],
+      "uses": []
+    },
+    {
+      "name": "ctx.ptcRuntime",
+      "declared": [],
+      "providers": [
+        "ptc-runtime"
+      ],
+      "uses": [
+        "tool-registry-ptc"
+      ]
+    },
+    {
+      "name": "ctx.fs",
+      "declared": [],
+      "providers": [
+        "fs-sandbox"
+      ],
+      "uses": [
+        "tool-fs"
+      ]
+    },
+    {
+      "name": "ctx.compaction",
+      "declared": [],
+      "providers": [
+        "compaction-basic"
+      ],
+      "uses": [
+        "compaction-basic"
+      ]
+    },
+    {
+      "name": "ctx.subagents",
+      "declared": [
+        "subagent"
+      ],
+      "providers": [
+        "subagent-spawn-in-process",
+        "subagent-fork-in-process"
+      ],
+      "uses": [
+        "tool-subagent",
+        "tool-subagent-fork",
+        "tool-subagent-control"
+      ]
+    },
+    {
+      "name": "ctx.agentTeams",
+      "declared": [
+        "agent-team"
+      ],
+      "providers": [],
+      "uses": [
+        "tool-agent-team"
+      ]
+    },
+    {
+      "name": "ctx.jobs",
+      "declared": [],
+      "providers": [
+        "jobs"
+      ],
+      "uses": [
+        "tool-bash",
+        "tool-pwsh",
+        "tool-terminal",
+        "tool-jobs"
+      ]
+    },
+    {
+      "name": "ctx.web",
+      "declared": [
+        "web"
+      ],
+      "providers": [
+        "web-search-deepseek",
+        "web-deepseek-api",
+        "web-fetch-http"
+      ],
+      "uses": [
+        "tool-web"
+      ]
+    },
+    {
+      "name": "ctx.spillStore",
+      "declared": [],
+      "providers": [
+        "spill-local"
+      ],
+      "uses": [
+        "spill-policy"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "im_history",
+      "plugin": "im"
+    },
+    {
+      "name": "im_members",
+      "plugin": "im"
+    },
+    {
+      "name": "im_read",
+      "plugin": "im"
+    },
+    {
+      "name": "im_read_file",
+      "plugin": "im"
+    },
+    {
+      "name": "im_read_image",
+      "plugin": "im"
+    },
+    {
+      "name": "im_reply",
+      "plugin": "im"
+    },
+    {
+      "name": "im_send",
+      "plugin": "im"
+    },
+    {
+      "name": "im_send_file",
+      "plugin": "im"
+    },
+    {
+      "name": "session_send_message",
+      "plugin": "tool-session-control"
+    },
+    {
+      "name": "plugin_manager",
+      "plugin": "tool-plugin-manager"
+    },
+    {
+      "name": "plugin_market",
+      "plugin": "plugin-market"
+    },
+    {
+      "name": "list_mcp_resource_templates",
+      "plugin": "mcp-resources"
+    },
+    {
+      "name": "list_mcp_resources",
+      "plugin": "mcp-resources"
+    },
+    {
+      "name": "read_mcp_resource",
+      "plugin": "mcp-resources"
+    },
+    {
+      "name": "stagehand_act",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "stagehand_extract",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "stagehand_navigate",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "stagehand_observe",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "stagehand_screenshot",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "stagehand_tabs",
+      "plugin": "experimental-browser-use-stagehand-native"
+    },
+    {
+      "name": "ask_user_question",
+      "plugin": "tool-ask-user"
+    },
+    {
+      "name": "run_code",
+      "plugin": "tool-registry-ptc"
+    },
+    {
+      "name": "exit_plan_mode",
+      "plugin": "plan-mode"
+    },
+    {
+      "name": "bash",
+      "plugin": "tool-bash"
+    },
+    {
+      "name": "document_convert",
+      "plugin": "tool-document"
+    },
+    {
+      "name": "document_recalculate",
+      "plugin": "tool-document"
+    },
+    {
+      "name": "document_render",
+      "plugin": "tool-document"
+    },
+    {
+      "name": "present",
+      "plugin": "tool-present"
+    },
+    {
+      "name": "pwsh",
+      "plugin": "tool-pwsh"
+    },
+    {
+      "name": "cordis_inspect",
+      "plugin": "tool-cordis"
+    },
+    {
+      "name": "bash",
+      "plugin": "tool-bash-persistent"
+    },
+    {
+      "name": "pwsh",
+      "plugin": "tool-pwsh-persistent"
+    },
+    {
+      "name": "str_replace_editor",
+      "plugin": "tool-str-replace-editor"
+    },
+    {
+      "name": "apply_patch",
+      "plugin": "tool-fs"
+    },
+    {
+      "name": "edit",
+      "plugin": "tool-fs"
+    },
+    {
+      "name": "read",
+      "plugin": "tool-fs"
+    },
+    {
+      "name": "read_image",
+      "plugin": "tool-fs"
+    },
+    {
+      "name": "write",
+      "plugin": "tool-fs"
+    },
+    {
+      "name": "glob",
+      "plugin": "tool-fs-search"
+    },
+    {
+      "name": "grep",
+      "plugin": "tool-fs-search"
+    },
+    {
+      "name": "change_host",
+      "plugin": "exec-host-policy"
+    },
+    {
+      "name": "list_host",
+      "plugin": "exec-host-policy"
+    },
+    {
+      "name": "terminal_close",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "terminal_list",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "terminal_open",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "terminal_read",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "terminal_send",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "terminal_signal",
+      "plugin": "tool-terminal"
+    },
+    {
+      "name": "user_terminal_list",
+      "plugin": "terminal-panel"
+    },
+    {
+      "name": "user_terminal_read",
+      "plugin": "terminal-panel"
+    },
+    {
+      "name": "create_goal",
+      "plugin": "tool-goal"
+    },
+    {
+      "name": "get_goal",
+      "plugin": "tool-goal"
+    },
+    {
+      "name": "update_goal",
+      "plugin": "tool-goal"
+    },
+    {
+      "name": "schedule_create",
+      "plugin": "tool-schedule"
+    },
+    {
+      "name": "schedule_edit",
+      "plugin": "tool-schedule"
+    },
+    {
+      "name": "schedule_list",
+      "plugin": "tool-schedule"
+    },
+    {
+      "name": "schedule_view",
+      "plugin": "tool-schedule"
+    },
+    {
+      "name": "lsp",
+      "plugin": "tool-lsp"
+    },
+    {
+      "name": "skill",
+      "plugin": "tool-skill"
+    },
+    {
+      "name": "list_session",
+      "plugin": "tool-session-list"
+    },
+    {
+      "name": "list_workspace",
+      "plugin": "tool-session-list"
+    },
+    {
+      "name": "session_event_read",
+      "plugin": "tool-session-query"
+    },
+    {
+      "name": "session_event_search",
+      "plugin": "tool-session-query"
+    },
+    {
+      "name": "session_event_trace",
+      "plugin": "tool-session-query"
+    },
+    {
+      "name": "session_search",
+      "plugin": "tool-session-query"
+    },
+    {
+      "name": "session_trace",
+      "plugin": "tool-session-query"
+    },
+    {
+      "name": "subagent_oar",
+      "plugin": "experimental-tool-subagent-oar"
+    },
+    {
+      "name": "list_subagent_models",
+      "plugin": "tool-subagent"
+    },
+    {
+      "name": "subagent",
+      "plugin": "tool-subagent"
+    },
+    {
+      "name": "interrupt_agent",
+      "plugin": "tool-subagent-control"
+    },
+    {
+      "name": "list_agents",
+      "plugin": "tool-subagent-control"
+    },
+    {
+      "name": "send_message",
+      "plugin": "tool-subagent-control"
+    },
+    {
+      "name": "wait_agent",
+      "plugin": "tool-subagent-control"
+    },
+    {
+      "name": "job_kill",
+      "plugin": "tool-jobs"
+    },
+    {
+      "name": "job_list",
+      "plugin": "tool-jobs"
+    },
+    {
+      "name": "job_output",
+      "plugin": "tool-jobs"
+    },
+    {
+      "name": "team_task_create",
+      "plugin": "tool-agent-team"
+    },
+    {
+      "name": "team_task_get",
+      "plugin": "tool-agent-team"
+    },
+    {
+      "name": "team_task_list",
+      "plugin": "tool-agent-team"
+    },
+    {
+      "name": "team_task_update",
+      "plugin": "tool-agent-team"
+    },
+    {
+      "name": "todo_write",
+      "plugin": "tool-todo"
+    },
+    {
+      "name": "enter_worktree",
+      "plugin": "experimental-tool-worktree"
+    },
+    {
+      "name": "exit_worktree",
+      "plugin": "experimental-tool-worktree"
+    },
+    {
+      "name": "load_workspace_dependencies",
+      "plugin": "tool-workspace-dependencies"
+    },
+    {
+      "name": "web_fetch",
+      "plugin": "tool-web"
+    },
+    {
+      "name": "web_search",
+      "plugin": "tool-web"
+    }
+  ]
+}
